@@ -1,7 +1,7 @@
 /* =============================================================
    Cosmo Textile — site behaviour
    Requires (self-hosted, loaded before this file):
-   gsap.min.js, ScrollTrigger.min.js, lenis.min.js
+   gsap.min.js, ScrollTrigger.min.js
    ============================================================= */
 (function () {
   "use strict";
@@ -15,21 +15,6 @@
     el.textContent = new Date().getFullYear();
   });
 
-  /* ---------- smooth scroll (Lenis) ---------- */
-  var lenis = null;
-  if (!reduceMotion && typeof window.Lenis !== "undefined") {
-    // lerp model tracks the wheel 1:1 — snappier than the duration/easing model
-    lenis = new Lenis({ lerp: 0.12, smoothWheel: true, wheelMultiplier: 1 });
-    if (hasGSAP && window.ScrollTrigger) {
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      var raf = function (time) { lenis.raf(time); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    }
-  }
-
   /* ---------- in-page anchor links ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     var id = a.getAttribute("href");
@@ -39,8 +24,8 @@
       if (!target) return;
       e.preventDefault();
       closeMenu();
-      if (lenis) lenis.scrollTo(target, { offset: -90 });
-      else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      // stops below the fixed header: see scroll-padding-top in main.css
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     });
   });
 
@@ -66,14 +51,12 @@
   function closeMenu() {
     document.body.classList.remove("menu-open");
     if (toggle) { toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Open menu"); }
-    if (lenis) lenis.start();
   }
   if (toggle) {
     toggle.addEventListener("click", function () {
       var open = document.body.classList.toggle("menu-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      if (lenis) { open ? lenis.stop() : lenis.start(); }
     });
   }
   document.addEventListener("keydown", function (e) {
@@ -84,8 +67,7 @@
   var toTop = document.querySelector(".to-top");
   if (toTop) {
     toTop.addEventListener("click", function () {
-      if (lenis) lenis.scrollTo(0);
-      else window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
   onScroll();
@@ -227,7 +209,7 @@
      the same however many logos there are. */
   var CHAIN_SPEED = 55;
   document.querySelectorAll(".logos").forEach(function (track) {
-    if (reduceMotion) return;
+    if (reduceMotion || track.classList.contains("logos--static")) return;
     var frame = track.parentNode;
     var originals = Array.prototype.slice.call(track.children);
     var imgs = Array.prototype.slice.call(track.querySelectorAll("img"));

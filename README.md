@@ -17,7 +17,7 @@ python -m http.server 8000
 
 Or use the "Live Server" extension in VS Code (right-click `index.html` → *Open with Live Server*).
 
-Opening the files directly (`file://`) mostly works, but smooth-scroll and a few effects
+Opening the files directly (`file://`) mostly works, but a few effects
 behave better over `http://`.
 
 ---
@@ -38,7 +38,7 @@ contact.html              Enquiry form + contact details + map
 
 assets/css/main.css       All styling (design tokens at the top)
 assets/js/main.js         All behaviour (animations, menu, counters, form)
-assets/vendor/            GSAP, ScrollTrigger, Lenis (self-hosted, pinned)
+assets/vendor/            GSAP, ScrollTrigger (self-hosted, pinned)
 assets/img/               Optimised photos (WebP + JPG fallback, multiple widths)
 assets/logo/              Logo PNGs (colour + white)
 _partials/                Reference copies of the shared header & footer
@@ -138,5 +138,5 @@ dashboard. Done. Add a custom domain under *Domain settings*.
 
 - Fonts: [Newsreader](https://fonts.google.com/specimen/Newsreader) (display) +
   [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) (body), via Google Fonts.
-- Animation: [GSAP](https://gsap.com) + ScrollTrigger, [Lenis](https://lenis.darkroom.engineering/).
+- Animation: [GSAP](https://gsap.com) + ScrollTrigger.
 - Content and photography sourced from Cosmo Textile's company decks.
